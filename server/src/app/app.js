@@ -6,7 +6,7 @@ import fs from "fs";
 import path from "path"
 import clerkWebhook from "../webhooks/clerk.webhook.js"
 import AuthRoutes from "../routes/auth.route.js"
-
+import MessageRoutes from "../routes/message.route.js"
 const app = express();
 
 const publicDir = path.join(process.cwd(),"public")
@@ -24,7 +24,7 @@ app.get("/health",(req,res)=>{
     })
 })
 app.use("/api/auth",AuthRoutes)
-
+app.use("/api/message",MessageRoutes)
 if (fs.existsSync(publicDir)) {
   app.use(express.static(publicDir));
 
