@@ -1,4 +1,5 @@
 import { isValidImageKitKey, uploadChatMedia } from "../config/imagekit.js";
+import { getReceiverSocketId } from "../config/socket.js";
 import { Message } from "../models/message.model.js";
 import { User } from "../models/user.model.js";
 
@@ -108,6 +109,10 @@ export async function postMessage(req, res) {
     });
     await message.save();
 
+    const receiverSocketId = getReceiverSocketId(receiverId);
+    if (receiverSocketId) {
+      io.to(receiverSocketId).emit("New Message", message);
+    }
     res.status(201).json(message);
   } catch (error) {
     console.log("Error in postMessage", error.message);
