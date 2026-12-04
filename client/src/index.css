@@ -1,9 +1,10 @@
 @import "tailwindcss";
 @import "@heroui/styles";
-@import "./styles/hero-theme-preset.css"
+@import "./styles/hero-theme-preset.css";
 
-/* HeroUI's dark fallback uses prefers-color-scheme but forgot [data-theme="light"], so OS dark +
-   app light still applied dark: utilities. Re-define so explicit light theme wins system dark. */
+/* Override HeroUI's dark variant so explicit light mode
+   takes precedence over the system theme. */
+
 @custom-variant dark {
   &:is(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *) {
     @slot;
@@ -41,6 +42,7 @@
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-12px);
   }
@@ -50,6 +52,7 @@
   0% {
     transform: translateX(-100%);
   }
+
   100% {
     transform: translateX(100%);
   }
