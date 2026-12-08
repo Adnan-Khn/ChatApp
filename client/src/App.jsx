@@ -1,8 +1,4 @@
-import {
-  createBrowserRouter,
-  RouterProvider,
-  Navigate,
-} from "react-router";
+import { createBrowserRouter, RouterProvider, Navigate } from "react-router";
 
 import { Toaster } from "react-hot-toast";
 
@@ -11,6 +7,8 @@ import PublicLayout from "./layouts/PublicLayout";
 
 import ChatPage from "./pages/ChatPage";
 import AuthPage from "./pages/AuthPage";
+
+
 
 const router = createBrowserRouter([
   {
