@@ -29,7 +29,7 @@ function initializeSocket(server) {
   });
 
   io.on("connection", (socket) => {
-    console.log("User connected:", socket.id);
+    console.log("User connected");
 
     const userId = socket.handshake.query.userId;
 
@@ -40,7 +40,7 @@ function initializeSocket(server) {
     io.emit("getOnlineUsers", Object.keys(userSocketMap));
 
     socket.on("disconnect", () => {
-      console.log("User disconnected:", socket.id);
+      console.log("User disconnected");
 
       if (userId && userSocketMap[userId] === socket.id) {
         delete userSocketMap[userId];
