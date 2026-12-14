@@ -3,7 +3,7 @@ import { Check, Image } from "lucide-react";
 import { useWallpaper } from "../context/WallpaperContext";
 import { WALLPAPERS, WALLPAPER_SECTIONS } from "../data/wallpapers";
 
-function WallpaperModal() {
+function WallpaperPicker() {
   const { wallpaperId, setWallpaperId } = useWallpaper();
 
   return (
@@ -112,4 +112,4 @@ function WallpaperModal() {
   );
 }
 
-export default WallpaperModal;
+export default WallpaperPicker;
