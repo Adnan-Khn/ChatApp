@@ -1,12 +1,12 @@
 import { isValidImageKitKey, uploadChatMedia } from "../config/imagekit.js";
-import { getReceiverSocketId } from "../config/socket.js";
+import { getIO, getReceiverSocketId } from "../config/socket.js";
 import { Message } from "../models/message.model.js";
 import { User } from "../models/user.model.js";
 
 export async function getUsers(req, res) {
   try {
     const loggedUserId = req.user._id;
-    const filteredUsers = await User.findOne({
+    const filteredUsers = await User.find({
       _id: { $ne: loggedUserId },
     }).select("-clerkId");
     res.status(200).json(filteredUsers);
@@ -18,6 +18,8 @@ export async function getUsers(req, res) {
 
 export async function getConversations(req, res) {
   try {
+    const loggedUserId = req.user._id;
+
     const conversations = await Message.aggregate([
       // 1. Keep only the messages I sent or received.
       {
@@ -65,15 +67,17 @@ export async function getConversations(req, res) {
 
 export async function getConversationById(req, res) {
   try {
-    const { id } = req.params;
+    const { id: userToChatId } = req.params;
+    console.log("userToChat", userToChatId);
     const loggedUserId = req.user._id;
 
-    const messages = Message.find({
+    const messages = await Message.find({
       $or: [
-        { senderId: loggedUserId, receiverId: id },
-        { senderId: id, receiverId: loggedUserId },
+        { senderId: loggedUserId, receiverId: userToChatId },
+        { senderId: userToChatId, receiverId: loggedUserId },
       ],
     }).sort({ createdAt: 1 });
+    res.status(200).json(messages);
   } catch (error) {
     console.log("Error in getConversationById", error.message);
     res.status(500).json({ message: "Internal server error" });
@@ -85,7 +89,7 @@ export async function postMessage(req, res) {
     const { id: receiverId } = req.params;
     const { text } = req.body;
     const senderId = req.user._id;
-
+    const io = getIO();
     let imageUrl, videoUrl;
 
     if (req.file) {
@@ -96,8 +100,9 @@ export async function postMessage(req, res) {
       }
 
       const url = await uploadChatMedia(req.file);
-      (req.file,
-        mimetype.startsWith("video/") ? (videoUrl = url) : (imageUrl = url));
+      req.file.mimetype.startsWith("video/")
+        ? (videoUrl = url)
+        : (imageUrl = url);
     }
 
     const message = new Message({
@@ -111,7 +116,7 @@ export async function postMessage(req, res) {
 
     const receiverSocketId = getReceiverSocketId(receiverId);
     if (receiverSocketId) {
-      io.to(receiverSocketId).emit("New Message", message);
+      io.to(receiverSocketId).emit("newMessage", message);
     }
     res.status(201).json(message);
   } catch (error) {

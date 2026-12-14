@@ -13,8 +13,8 @@ function createFileName(originalName="upload"){
     return `chat-${Date.now()}-${safeName}`
 }
 async function uploadChatMedia(file){
-    const fileName = createFileName(file.originalName)
-    const res = client.files.upload({
+    const fileName = createFileName(file.originalname)
+    const res = await client.files.upload({
         file: await toFile(file.buffer,fileName,{type:file.mimetype}),
         fileName,
         folder:"/chat-app"

@@ -12,6 +12,6 @@ const routes = express.Router();
 
 routes.get("/users", authenticated, getUsers);
 routes.get("/conversations", authenticated, getConversations);
-routes.get("/conversation/:id", authenticated, getConversationById);
+routes.get("/:id", authenticated, getConversationById);
 routes.post("/send/:id", authenticated, upload.single("media"), postMessage);
 export default routes;
