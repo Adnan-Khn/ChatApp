@@ -4,12 +4,13 @@ import {
   useSelectedConversation,
 } from "../../hooks/SelectedConversation";
 import { useAuthStore } from "../../state/AuthStore";
-import { useChatStore } from "../../state/ChatStore";
+
 import { APP_NAME, AppLogo } from "../AppLogo";
 
 import { UserButton } from "@clerk/react";
 import { MessageSquareIcon, UsersIcon } from "lucide-react";
 import { ConversationRow } from "./ConversationRow";
+import { useChatStore } from "../../state/ChatStore";
 
 function mapUserForList(user, onlineUsers) {
   return {
@@ -31,7 +32,7 @@ function mapUserForList(user, onlineUsers) {
 function ChatSidebar() {
   const conversations = useChatStore((state) => state.conversations);
 
-  console.log(conversations);
+  //console.log(conversations);
   const users = useChatStore((state) => state.users);
 
   //console.log("Users:", users);

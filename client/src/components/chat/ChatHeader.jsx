@@ -1,11 +1,11 @@
 import { Avatar, Button } from "@heroui/react";
 import { useSelectedConversation } from "../../hooks/SelectedConversation";
-import { useChatStore } from "../../state/ChatStore";
 import { ChevronLeftIcon, Volume2Icon, VolumeXIcon, XIcon } from "lucide-react";
 import { AvatarWithOnlineIndicator } from "./AvatarWithOnlineIndicator";
 import { AppLogo } from "../AppLogo";
 import WallpaperPicker from "../WallpaperPicker";
 import ThemePresetPicker from "../ThemePresetPicker";
+import { useChatStore } from "../../state/ChatStore";
 
 export function ChatHeader() {
   const isSoundEnabled = useChatStore((state) => state.isSoundEnabled);

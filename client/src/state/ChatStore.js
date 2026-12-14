@@ -45,7 +45,7 @@ export const useChatStore = create(
         set({ isConversationsLoading: true });
         try {
           const res = await axiosInstance.get("/message/conversations");
-          console.log("Conversations:" , res.data)
+          //console.log("Conversations:" , res.data)
           set({ conversations: res.data });
         } catch (error) {
           console.log("Error in getConversations", error.message);
@@ -59,10 +59,10 @@ export const useChatStore = create(
         if (!userId) return;
         set({ isMessagesLoading: true });
         try {
-          console.log("1")
+          //console.log("1")
           const res = await axiosInstance.get(`/message/${userId}`);
-          console.log("2")
-          console.log("Message :", res.data)
+          //console.log("2")
+          //console.log("Message :", res.data)
           set({ messages: res.data });
         } catch (error) {
           toast.error(
@@ -97,14 +97,17 @@ export const useChatStore = create(
         if (!userId) return;
 
         const socket = useAuthStore.getState().socket;
+        //console.log("Socket:", socket);
+        //console.log("Socket connected:", socket?.connected);
+        //console.log("Socket ID:", socket?.id);
         if (!socket) return;
 
         socket.off("newMessage");
-        socket.on("newMessage", (newMessage) => {
+        socket.on("newMessage", (message) => {
           // if im not the receiver don't do anything just return
-          if (String(newMessage.senderId) !== String(userId)) return;
+          if (String(message.senderId) !== String(userId)) return;
 
-          set({ messages: [...get().messages, newMessage] });
+          set({ messages: [...get().messages, message] });
 
           get().getConversations();
         });

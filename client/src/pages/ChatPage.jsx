@@ -1,11 +1,12 @@
 import React, { useEffect } from 'react'
 import { useWallpaper } from '../context/WallpaperContext'
-import { useChatStore } from '../state/ChatStore'
+
 import { useSelectedConversation } from '../hooks/SelectedConversation'
 import ChatSidebar from '../components/chat/ChatSidebar'
 import { ChatHeader } from '../components/chat/ChatHeader'
 import { MessageList } from '../components/chat/MessageList'
 import { ChatComposer } from '../components/chat/ChatComposer'
+import { useChatStore } from '../state/ChatStore'
 
 const ChatPage = () => {
   const {frameStyle} = useWallpaper()

@@ -1,9 +1,9 @@
 import { useRef } from "react";
 import { useKeyboardSound } from "../../hooks/KeyboardSound";
 import { useSelectedConversation } from "../../hooks/SelectedConversation";
-import { useChatStore } from "../../state/ChatStore";
 import { ImageIcon, LoaderIcon, SendHorizontalIcon } from "lucide-react";
 import { Button, TextArea } from "@heroui/react";
+import { useChatStore } from "../../state/ChatStore";
 
 export function ChatComposer() {
   const composerText = useChatStore((state) => state.composerText);
